@@ -61,7 +61,7 @@ body{padding-bottom:86px}
 <header><div class="wrap"><div class="brand"><img src="assets/icon-192.png" alt=""><div><h1>Sonata</h1><div class="credit">Made By Ashrafi Islam Sami</div></div></div>
 <div class="search"><input id="q" type="search" placeholder="Search song / artist…"><button id="ytSearch">YouTube e khujo</button><button id="voiceBtn">🎙 Voice</button></div></div></header>
 <main class="wrap">
-<section class="hero"><h2>Free music, official video diye 🎧</h2>
+<section class="hero"><h2>Good evening, Sami 🎧</h2><p style="font-weight:700;margin-bottom:6px">Free music, official video diye</p>
 <p>Shob gan official YouTube channel theke app er bhitorei play hobe. Download legal bhabe: gan er ⬇ Download button tap korle official YouTube page khulbe — okhane YouTube Premium thakle official download hobe. Pirated download nai.</p>
 <div class="stats"><span>🎵 19 songs</span><span>Hindi</span><span>English</span><span>K-Pop</span><span>Classics</span><span>Chill</span></div></section>
 <section id="playerPanel">
@@ -72,6 +72,7 @@ body{padding-bottom:86px}
 <input id="seek" type="range" min="0" max="100" value="0"><div class="timeRow"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
 <div id="videoWrap"><div id="player"></div></div>
 </section>
+<section class="playlist" id="recentSec" style="margin:0 0 18px"><h2>🕘 Recently Played</h2><ul id="recentList"></ul></section>
 <nav class="tabs" id="tabs"></nav>
 <section class="grid" id="grid"></section>
 <section class="playlist"><h2>⬇ Free Download (legal, Gallery te jabe)</h2>
@@ -140,7 +141,7 @@ function saveMine(){try{localStorage.setItem('mfw-mine',JSON.stringify(mine))}ca
 function addMine(id){if(!mine.includes(id))mine.push(id);saveMine();renderMine()}
 function playSong(id,list){queue=(list&&list.length?list:SONGS).slice();idx=queue.findIndex(s=>s.id===id);if(idx<0){queue=SONGS.slice();idx=queue.findIndex(s=>s.id===id)}loadCurrent();
 document.getElementById('playerPanel').scrollIntoView({behavior:'smooth',block:'start'})}
-function loadCurrent(){const s=queue[idx];if(!s)return;$('now').textContent='🎵 '+s.t;$('albumArt').src='https://i.ytimg.com/vi/'+s.id+'/hqdefault.jpg';$('channel').textContent=s.a+' • Official YouTube video';
+function loadCurrent(){const s=queue[idx];if(!s)return;$('now').textContent='🎵 '+s.t;$('albumArt').src='https://i.ytimg.com/vi/'+s.id+'/hqdefault.jpg';pushRecent(s.id);$('channel').textContent=s.a+' • Official YouTube video';
 if(ready&&player&&player.loadVideoById)player.loadVideoById(s.id);else pending=s.id}
 function step(d){if(!queue.length)return;idx=shuffle?Math.floor(Math.random()*queue.length):(idx+d+queue.length)%queue.length;loadCurrent()}
 $('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
@@ -176,6 +177,12 @@ $('voiceBtn').onclick=()=>{
  r.onerror=()=>alert('Voice bujhi nai, abar bolo: Play Tum Hi Ho / Next / Pause');
  r.start();speak('Bolun, kon gan play korbo?')};
 
+
+let recent=[];try{recent=JSON.parse(localStorage.getItem('sonata-recent')||'[]')}catch(e){}
+function renderRecent(){const el=$('recentList');if(!el)return;
+ el.innerHTML=recent.length?recent.map(id=>{const s=SONGS.find(x=>x.id===id);return s?`<li>${s.t} — ${s.a} <button data-recent="${id}">▶ Play</button></li>`:''}).join(''):'<li>Ekta gan play kro, ekhane dekhabe.</li>';
+ document.querySelectorAll('[data-recent]').forEach(b=>b.onclick=()=>playSong(b.dataset.recent,SONGS));}
+function pushRecent(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,8);try{localStorage.setItem('sonata-recent',JSON.stringify(recent))}catch(e){}renderRecent()}
 function fmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 setInterval(()=>{if(ready&&player&&player.getDuration){const d=player.getDuration()||0,c=player.getCurrentTime()||0;
  $('tCur').textContent=fmt(c);$('tDur').textContent=fmt(d);if(d)$('seek').value=Math.round(c/d*100)}},1000);
@@ -187,6 +194,7 @@ document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{
  if(n==='search'){$('q').focus();window.scrollTo({top:0,behavior:'smooth'})}
  if(n==='library')document.querySelector('.playlist').scrollIntoView({behavior:'smooth'});
  if(n==='voice')$('voiceBtn').click();});
+renderRecent();
 if(new URLSearchParams(location.search).get('tv')==='1')document.body.classList.add('tv');
 render();
 </script><script src="https://www.youtube.com/iframe_api"></script></body></html>
