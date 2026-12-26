@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sonata — Made By Ashrafi Islam Sami</title><meta name="theme-color" content="#0b0616">
+<title>Saptasur — Made By Ashrafi Islam Sami</title><meta name="theme-color" content="#0b0616">
 <link rel="manifest" href="assets/manifest.webmanifest"><link rel="icon" href="assets/icon-192.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -62,7 +62,7 @@ body{padding-bottom:86px}
 .timeRow{display:flex;justify-content:space-between;color:#e9e2ff;font-size:.78rem;margin:2px 2px 6px}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:11px}.hero{padding:20px 17px}#playerPanel{padding:13px}.controls button{padding:11px 13px;font-size:.9rem}#toggle{padding:11px 20px}.search button{padding:11px 13px}}
 </style></head><body>
-<header><div class="wrap"><div class="brand"><img src="assets/icon-192.png" alt=""><div><h1>Sonata</h1><div class="credit">Made By Ashrafi Islam Sami</div></div></div>
+<header><div class="wrap"><div class="brand"><img src="assets/icon-192.png" alt=""><div><h1>Saptasur</h1><div class="credit">Made By Ashrafi Islam Sami</div></div></div>
 <div class="search"><input id="q" type="search" placeholder="Search song / artist…"><button id="ytSearch">YouTube e khujo</button><button id="voiceBtn">🎙 Voice</button></div></div></header>
 <main class="wrap">
 <section class="hero"><h2>Good evening, Sami 🎧</h2><div class="stats"><span>🎵 19 songs</span><span>Hindi</span><span>English</span><span>K-Pop</span><span>Classics</span><span>Chill</span></div></section>
@@ -84,7 +84,7 @@ body{padding-bottom:86px}
 <li>Big Buck Bunny — Blender Foundation (CC BY) video, 62MB <a href="https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4" download="Big-Buck-Bunny.mp4"><button>⬇ Video MP4</button></a></li>
 </ul></section>
 <section class="playlist"><h2>❤️ My Playlist</h2><ul id="myList"></ul><button id="playMine">▶ My Playlist play kro</button></section>
-<footer>Sonata • Made By Ashrafi Islam Sami • Official YouTube videos only</footer>
+<footer>Saptasur • Made By Ashrafi Islam Sami • Official YouTube videos only</footer>
 </main>
 <nav class="bottomNav">
 <button data-nav="home" class="on"><span class="ic">🏠</span>Home</button>
@@ -171,7 +171,7 @@ window.sonataVoiceCommand=function(raw){const q=String(raw||'').toLowerCase().tr
 $('voiceBtn').onclick=()=>{
  if(window.SonataVoice&&SonataVoice.start){SonataVoice.start();return}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){alert('Voice assistant ei browser e nai Sami — Sonata app e 🎙 Voice tap kro. Bolo: "Play Tum Hi Ho", "Next", "Pause"');return}
+ if(!SR){alert('Voice assistant ei browser e nai Sami — Saptasur app e 🎙 Voice tap kro. Bolo: "Play Tum Hi Ho", "Next", "Pause"');return}
  const r=new SR();r.lang='en-US';r.interimResults=false;
  r.onresult=e=>window.sonataVoiceCommand(e.results[0][0].transcript);
  r.onerror=()=>alert('Voice bujhi nai, abar bolo: Play Tum Hi Ho / Next / Pause');
