@@ -51,7 +51,7 @@ button:focus-visible,.card:focus-visible,input:focus-visible{outline:3px solid #
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:11px}.hero{padding:20px 17px}#playerPanel{padding:13px}.controls button{padding:11px 13px;font-size:.9rem}#toggle{padding:11px 20px}.search button{padding:11px 13px}}
 </style></head><body>
 <header><div class="wrap"><div class="brand"><img src="assets/icon-192.png" alt=""><div><h1>Sonata</h1><div class="credit">Made By Ashrafi Islam Sami</div></div></div>
-<div class="search"><input id="q" type="search" placeholder="Search song / artist…"><button id="ytSearch">YouTube e khujo</button></div></div></header>
+<div class="search"><input id="q" type="search" placeholder="Search song / artist…"><button id="ytSearch">YouTube e khujo</button><button id="voiceBtn">🎙 Voice</button></div></div></header>
 <main class="wrap">
 <section class="hero"><h2>Free music, official video diye 🎧</h2>
 <p>Shob gan official YouTube channel theke app er bhitorei play hobe. Download legal bhabe: gan er ⬇ Download button tap korle official YouTube page khulbe — okhane YouTube Premium thakle official download hobe. Pirated download nai.</p>
@@ -65,6 +65,14 @@ button:focus-visible,.card:focus-visible,input:focus-visible{outline:3px solid #
 </section>
 <nav class="tabs" id="tabs"></nav>
 <section class="grid" id="grid"></section>
+<section class="playlist"><h2>⬇ Free Download (legal, Gallery te jabe)</h2>
+<p style="color:#e9e2ff;line-height:1.55;margin:0 0 12px">Egulo Creative Commons free audio/video — completely free download kore Gallery/Downloads e rakha jabe. YouTube er copyright gan free download hobe na, ogulo official YouTube/Premium diyei hobe.</p>
+<ul>
+<li>Carefree — Kevin MacLeod (CC BY) <a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3" download="Carefree.mp3"><button>⬇ Audio MP3</button></a></li>
+<li>Monkeys Spinning Monkeys — Kevin MacLeod (CC BY) <a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3" download="Monkeys-Spinning-Monkeys.mp3"><button>⬇ Audio MP3</button></a></li>
+<li>Wallpaper — Kevin MacLeod (CC BY) <a href="https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wallpaper.mp3" download="Wallpaper.mp3"><button>⬇ Audio MP3</button></a></li>
+<li>Big Buck Bunny — Blender Foundation (CC BY) video, 62MB <a href="https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4" download="Big-Buck-Bunny.mp4"><button>⬇ Video MP4</button></a></li>
+</ul></section>
 <section class="playlist"><h2>❤️ My Playlist</h2><ul id="myList"></ul><button id="playMine">▶ My Playlist play kro</button></section>
 <footer>Sonata • Made By Ashrafi Islam Sami • Official YouTube videos only</footer>
 </main>
@@ -131,6 +139,27 @@ $('playMine').onclick=()=>{const list=mine.map(id=>SONGS.find(s=>s.id===id)).fil
 function onYouTubeIframeAPIReady(){player=new YT.Player('player',{host:'https://www.youtube-nocookie.com',
 playerVars:{rel:0,playsinline:1},events:{onReady:()=>{ready=true;if(pending)player.loadVideoById(pending)},
 onStateChange:e=>{$('toggle').textContent=e.data===1?'⏸ Pause':'▶ Play';if(e.data===0)repeat?loadCurrent():step(1)}}})}
+
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';speechSynthesis.speak(u)}catch(e){}}
+window.sonataVoiceCommand=function(raw){const q=String(raw||'').toLowerCase().trim();if(!q)return;
+ $('q').value=''; 
+ if(/\b(next|porer|skip)\b/.test(q)){step(1);speak('Next song');return}
+ if(/\b(previous|prev|ager|back)\b/.test(q)){step(-1);speak('Previous song');return}
+ if(/\b(pause|stop|thamao)\b/.test(q)){if(player&&player.pauseVideo)player.pauseVideo();speak('Paused');return}
+ if(/\b(resume|play koro|chalao)\b/.test(q)&&q.length<18){if(player&&player.playVideo)player.playVideo();speak('Playing');return}
+ if(/shuffle/.test(q)){$('shuffle').click();speak('Shuffle toggled');return}
+ if(/repeat/.test(q)){$('repeat').click();speak('Repeat toggled');return}
+ const name=q.replace(/^(play|search|find|gan|song)\s+/,'').replace(/\s+(play koro|chalao|song|gan)$/,'').trim();
+ const hit=SONGS.find(s=>(s.t+' '+s.a).toLowerCase().includes(name))||SONGS.find(s=>name.split(' ').some(w=>w.length>2&&(s.t+' '+s.a).toLowerCase().includes(w)));
+ if(hit){playSong(hit.id,SONGS);speak('Playing '+hit.t)}else{$('q').value=name;render();speak('Searching '+name)}};
+$('voiceBtn').onclick=()=>{
+ if(window.SonataVoice&&SonataVoice.start){SonataVoice.start();return}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert('Voice assistant ei browser e nai Sami — Sonata app e 🎙 Voice tap kro. Bolo: "Play Tum Hi Ho", "Next", "Pause"');return}
+ const r=new SR();r.lang='en-US';r.interimResults=false;
+ r.onresult=e=>window.sonataVoiceCommand(e.results[0][0].transcript);
+ r.onerror=()=>alert('Voice bujhi nai, abar bolo: Play Tum Hi Ho / Next / Pause');
+ r.start();speak('Bolun, kon gan play korbo?')};
 if(new URLSearchParams(location.search).get('tv')==='1')document.body.classList.add('tv');
 render();
 </script><script src="https://www.youtube.com/iframe_api"></script></body></html>
