@@ -46,18 +46,21 @@ main{padding:18px 16px 34px}
 .playlist h2{margin:0 0 10px}.playlist ul{margin:0 0 14px;padding-left:20px}.playlist li{margin:9px 0;color:#e9e2ff}
 .playlist li button{padding:4px 10px;font-size:.78rem;margin-left:6px}
 footer{color:#9d8fd0;text-align:center;padding:24px 10px 4px;font-size:.9rem}
+body.tv{font-size:20px}body.tv .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}body.tv button{padding:16px 24px;font-size:1.05rem}
+button:focus-visible,.card:focus-visible,input:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:11px}.hero{padding:20px 17px}#playerPanel{padding:13px}.controls button{padding:11px 13px;font-size:.9rem}#toggle{padding:11px 20px}.search button{padding:11px 13px}}
 </style></head><body>
 <header><div class="wrap"><div class="brand"><img src="assets/icon-192.png" alt=""><div><h1>Sonata</h1><div class="credit">Made By Ashrafi Islam Sami</div></div></div>
 <div class="search"><input id="q" type="search" placeholder="Search song / artist…"><button id="ytSearch">YouTube e khujo</button></div></div></header>
 <main class="wrap">
 <section class="hero"><h2>Free music, official video diye 🎧</h2>
-<p>Shob gan official YouTube channel theke app er bhitorei play hobe. Pirated download nai — gan shuno free, legal bhabe.</p>
+<p>Shob gan official YouTube channel theke app er bhitorei play hobe. Download legal bhabe: gan er ⬇ Download button tap korle official YouTube page khulbe — okhane YouTube Premium thakle official download hobe. Pirated download nai.</p>
 <div class="stats"><span>🎵 19 songs</span><span>Hindi</span><span>English</span><span>K-Pop</span><span>Classics</span><span>Chill</span></div></section>
 <section id="playerPanel">
 <div id="now">Ekta gan tap kro ▶</div><div class="small" id="channel">Official YouTube video app er bhitorei play hobe</div>
 <div class="controls"><button class="ghost" id="prev">⏮ Prev</button><button id="toggle">▶ Play</button><button class="ghost" id="next">Next ⏭</button>
-<button class="ghost" id="shuffle">🔀 Shuffle</button><button class="ghost" id="repeat">🔁 Repeat</button></div>
+<button class="ghost" id="shuffle">🔀 Shuffle</button><button class="ghost" id="repeat">🔁 Repeat</button><button class="ghost" id="dlCurrent">⬇ Download (legal)</button></div>
+<div class="small">⬇ Download = official YouTube page khulbe, Premium thakle okhan theke download hobe. Free pirated download hobe na.</div>
 <div id="videoWrap"><div id="player"></div></div>
 </section>
 <nav class="tabs" id="tabs"></nav>
@@ -99,14 +102,17 @@ function render(){renderTabs();const list=visible();
 $('grid').innerHTML=list.length?list.map(s=>`<article class="card" data-id="${s.id}">
 <img loading="lazy" src="https://i.ytimg.com/vi/${s.id}/hqdefault.jpg" alt="">
 <div class="meta"><b>${s.t}</b><span>${s.a}</span><div class="row">
-<button data-play="${s.id}">▶ Play</button><button class="ghost" data-add="${s.id}">＋ Playlist</button></div></div></article>`).join('')
+<button data-play="${s.id}">▶ Play</button><button class="ghost" data-add="${s.id}">＋ Playlist</button><button class="ghost" data-dl="${s.id}">⬇ Download</button></div></div></article>`).join('')
 :'<p>App e pai nai — upore “YouTube e khujo” tap kro, official gan paba.</p>';
 document.querySelectorAll('[data-play]').forEach(b=>b.onclick=e=>{e.stopPropagation();playSong(b.dataset.play,list)});
+document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=e=>{e.stopPropagation();legalDownload(b.dataset.dl)});
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=e=>{e.stopPropagation();addMine(b.dataset.add)});
 document.querySelectorAll('.card').forEach(c=>c.onclick=()=>playSong(c.dataset.id,list));
 renderMine()}
 function renderMine(){$('myList').innerHTML=mine.length?mine.map(id=>{const s=SONGS.find(x=>x.id===id);return s?`<li>${s.t} — ${s.a} <button class="ghost" data-rm="${id}">✕</button></li>`:''}).join(''):'<li>Playlist khali — gan e ＋ Playlist tap kro.</li>';
 document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{mine=mine.filter(x=>x!==b.dataset.rm);saveMine();renderMine()})}
+function legalDownload(id){window.open('https://www.youtube.com/watch?v='+id,'_blank')}
+$('dlCurrent').onclick=()=>{const s=queue[idx];if(s)legalDownload(s.id);else alert('Age ekta gan play kro, tarpor Download tap kro 😁')};
 function saveMine(){try{localStorage.setItem('mfw-mine',JSON.stringify(mine))}catch(e){}}
 function addMine(id){if(!mine.includes(id))mine.push(id);saveMine();renderMine()}
 function playSong(id,list){queue=(list&&list.length?list:SONGS).slice();idx=queue.findIndex(s=>s.id===id);if(idx<0){queue=SONGS.slice();idx=queue.findIndex(s=>s.id===id)}loadCurrent();
@@ -125,5 +131,6 @@ $('playMine').onclick=()=>{const list=mine.map(id=>SONGS.find(s=>s.id===id)).fil
 function onYouTubeIframeAPIReady(){player=new YT.Player('player',{host:'https://www.youtube-nocookie.com',
 playerVars:{rel:0,playsinline:1},events:{onReady:()=>{ready=true;if(pending)player.loadVideoById(pending)},
 onStateChange:e=>{$('toggle').textContent=e.data===1?'⏸ Pause':'▶ Play';if(e.data===0)repeat?loadCurrent():step(1)}}})}
+if(new URLSearchParams(location.search).get('tv')==='1')document.body.classList.add('tv');
 render();
 </script><script src="https://www.youtube.com/iframe_api"></script></body></html>
