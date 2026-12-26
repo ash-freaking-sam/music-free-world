@@ -1,46 +1,70 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Music Free World — Made By Ashrafi Islam Sami</title><meta name="theme-color" content="#140a28">
+<title>Sonata — Made By Ashrafi Islam Sami</title><meta name="theme-color" content="#0b0616">
 <link rel="manifest" href="assets/manifest.webmanifest"><link rel="icon" href="assets/icon-192.png">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0d0718;color:#fff}
-header{position:sticky;top:0;z-index:5;background:rgba(20,10,40,.96);padding:14px 16px;border-bottom:1px solid #34235c}
-.brand{display:flex;align-items:center;gap:10px}.brand img{width:42px;height:42px;border-radius:12px}
-h1{font-size:1.35rem;margin:0}.credit{color:#c9b8ff;font-size:.85rem}
-.search{display:flex;gap:8px;margin-top:12px}.search input{flex:1;padding:12px 14px;border-radius:999px;border:1px solid #4a3680;background:#1d1238;color:#fff;font-size:1rem}
-button{border:0;border-radius:999px;padding:11px 16px;background:linear-gradient(135deg,#7c5cff,#4f7cff);color:#fff;font-weight:700;cursor:pointer}
-button.ghost{background:#241647;border:1px solid #4a3680}
-main{padding:16px;max-width:1100px;margin:auto;padding-bottom:190px}
-.hero{background:linear-gradient(135deg,#3b1d7a,#123a8a);border-radius:24px;padding:22px;margin-bottom:18px}
-.hero h2{margin:0 0 8px;font-size:1.8rem}.hero p{margin:0;color:#e6deff;line-height:1.5}
-.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}.tabs button{white-space:nowrap;background:#241647}.tabs button.on{background:linear-gradient(135deg,#7c5cff,#4f7cff)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
-.card{background:#1a1033;border:1px solid #34235c;border-radius:18px;overflow:hidden;cursor:pointer}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b0616;--panel:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);--text:#fff;--muted:#c6baf2;--a:#8b5cf6;--b:#38bdf8;--c:#f472b6}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);min-height:100vh;
+background:radial-gradient(900px 500px at 15% -5%,rgba(139,92,246,.5),transparent 60%),radial-gradient(800px 480px at 95% 0%,rgba(56,189,248,.35),transparent 55%),radial-gradient(700px 600px at 50% 110%,rgba(244,114,182,.22),transparent 60%),var(--bg)}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(18px);background:rgba(11,6,22,.78);border-bottom:1px solid var(--line);padding:14px 16px 12px}
+.wrap{max-width:1120px;margin:auto}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:46px;height:46px;border-radius:14px;box-shadow:0 8px 28px rgba(139,92,246,.55)}
+h1{font-size:1.65rem;margin:0;letter-spacing:.5px;background:linear-gradient(90deg,#fff,#c4b5fd,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.credit{color:var(--muted);font-size:.82rem;margin-top:1px}
+.search{display:flex;gap:8px;margin-top:13px}
+.search input{flex:1;min-width:0;padding:13px 17px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;font-size:1rem;outline:none}
+.search input:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(139,92,246,.35)}
+.search input::placeholder{color:#9d8fd0}
+button{border:0;border-radius:999px;padding:11px 17px;background:linear-gradient(135deg,var(--a),#6366f1 55%,var(--b));color:#fff;font-weight:700;cursor:pointer;font-size:.95rem;transition:transform .15s,box-shadow .15s,background .15s}
+button:active{transform:scale(.96)}
+button.ghost{background:rgba(255,255,255,.07);border:1px solid var(--line)}
+button.ghost.on{background:linear-gradient(135deg,var(--c),var(--a));border-color:transparent}
+main{padding:18px 16px 34px}
+.hero{border:1px solid var(--line);background:linear-gradient(135deg,rgba(139,92,246,.28),rgba(56,189,248,.14) 55%,rgba(244,114,182,.18));border-radius:28px;padding:24px 22px;margin-bottom:16px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.hero h2{margin:0 0 8px;font-size:clamp(1.55rem,5vw,2.3rem);line-height:1.15}
+.hero p{margin:0;color:#e9e2ff;line-height:1.55;max-width:640px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.stats span{padding:7px 12px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid var(--line);font-size:.85rem;color:#e9e2ff}
+#playerPanel{border:1px solid var(--line);background:rgba(16,9,34,.82);border-radius:28px;padding:16px;margin-bottom:18px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+#now{text-align:center;font-weight:800;font-size:1.12rem;line-height:1.3}
+.small{text-align:center;color:var(--muted);font-size:.87rem;margin-top:3px}
+.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 14px}
+.controls button{padding:12px 18px}
+#toggle{padding:12px 26px;box-shadow:0 10px 30px rgba(99,102,241,.5)}
+#videoWrap{max-width:640px;margin:0 auto}
+#videoWrap iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:#000;display:block}
+.tabs{display:flex;gap:8px;overflow:auto;padding:2px 2px 16px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.tabs button.on{background:linear-gradient(135deg,var(--a),var(--b));border-color:transparent;box-shadow:0 8px 24px rgba(99,102,241,.45)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);border-color:rgba(167,139,250,.65);box-shadow:0 16px 38px rgba(0,0,0,.4)}
 .card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#241647}
-.card .meta{padding:10px}.card b{display:block;line-height:1.3}.card span{color:#bdaef5;font-size:.85rem}
-.card .row{display:flex;gap:6px;margin-top:8px}.card .row button{padding:7px 10px;font-size:.8rem}
-.playlist{background:#1a1033;border:1px solid #34235c;border-radius:18px;padding:14px;margin:18px 0}
-.playlist li{margin:8px 0;color:#e6deff}
-#playerBar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#150b2b;border-top:1px solid #4a3680;padding:10px 12px}
-#videoWrap{max-width:520px;margin:0 auto}#videoWrap iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
-.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px}
-#now{text-align:center;font-weight:700;margin-top:6px}.small{text-align:center;color:#bdaef5;font-size:.85rem}
-footer{color:#9d8fd0;text-align:center;padding:20px}
-@media(max-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}main{padding-bottom:230px}}
+.card .meta{padding:12px}.card b{display:block;line-height:1.3}.card span{color:var(--muted);font-size:.85rem;line-height:1.4}
+.card .row{display:flex;gap:6px;margin-top:10px}.card .row button{padding:8px 12px;font-size:.82rem}
+.playlist{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px;margin:20px 0 0}
+.playlist h2{margin:0 0 10px}.playlist ul{margin:0 0 14px;padding-left:20px}.playlist li{margin:9px 0;color:#e9e2ff}
+.playlist li button{padding:4px 10px;font-size:.78rem;margin-left:6px}
+footer{color:#9d8fd0;text-align:center;padding:24px 10px 4px;font-size:.9rem}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:11px}.hero{padding:20px 17px}#playerPanel{padding:13px}.controls button{padding:11px 13px;font-size:.9rem}#toggle{padding:11px 20px}.search button{padding:11px 13px}}
 </style></head><body>
-<header><div class="brand"><img src="assets/icon-192.png" alt=""><div><h1>🎵 Music Free World</h1><div class="credit">Made By Ashrafi Islam Sami</div></div></div>
-<div class="search"><input id="q" type="search" placeholder="Search song / artist…"><button id="ytSearch">YouTube e khujo</button></div></header>
-<main>
+<header><div class="wrap"><div class="brand"><img src="assets/icon-192.png" alt=""><div><h1>Sonata</h1><div class="credit">Made By Ashrafi Islam Sami</div></div></div>
+<div class="search"><input id="q" type="search" placeholder="Search song / artist…"><button id="ytSearch">YouTube e khujo</button></div></div></header>
+<main class="wrap">
 <section class="hero"><h2>Free music, official video diye 🎧</h2>
-<p>Shob gan official YouTube channel theke app er bhitorei play hobe. Pirated download nai — gan shuno free, legal bhabe.</p></section>
+<p>Shob gan official YouTube channel theke app er bhitorei play hobe. Pirated download nai — gan shuno free, legal bhabe.</p>
+<div class="stats"><span>🎵 19 songs</span><span>Hindi</span><span>English</span><span>K-Pop</span><span>Classics</span><span>Chill</span></div></section>
+<section id="playerPanel">
+<div id="now">Ekta gan tap kro ▶</div><div class="small" id="channel">Official YouTube video app er bhitorei play hobe</div>
+<div class="controls"><button class="ghost" id="prev">⏮ Prev</button><button id="toggle">▶ Play</button><button class="ghost" id="next">Next ⏭</button>
+<button class="ghost" id="shuffle">🔀 Shuffle</button><button class="ghost" id="repeat">🔁 Repeat</button></div>
+<div id="videoWrap"><div id="player"></div></div>
+</section>
 <nav class="tabs" id="tabs"></nav>
 <section class="grid" id="grid"></section>
-<section class="playlist"><h2>❤️ My Playlist</h2><ul id="myList"></ul><button class="ghost" id="playMine">▶ My Playlist play kro</button></section>
-<footer>Music Free World • Made By Ashrafi Islam Sami • Official YouTube videos only</footer>
+<section class="playlist"><h2>❤️ My Playlist</h2><ul id="myList"></ul><button id="playMine">▶ My Playlist play kro</button></section>
+<footer>Sonata • Made By Ashrafi Islam Sami • Official YouTube videos only</footer>
 </main>
-<div id="playerBar"><div id="videoWrap"><div id="player"></div></div>
-<div id="now">Ekta gan tap kro ▶</div><div class="small" id="channel"></div>
-<div class="controls"><button class="ghost" id="prev">⏮ Prev</button><button id="toggle">▶ Play</button><button class="ghost" id="next">Next ⏭</button>
-<button class="ghost" id="shuffle">🔀 Shuffle</button><button class="ghost" id="repeat">🔁 Repeat</button></div></div>
 <script>
 const SONGS=[
 {id:'Umqb9KENgmk',t:'Tum Hi Ho',a:'Arijit Singh • T-Series',c:'Hindi'},
@@ -63,7 +87,7 @@ const SONGS=[
 {id:'dQw4w9WgXcQ',t:'Never Gonna Give You Up',a:'Rick Astley',c:'Classics'},
 {id:'5qap5aO4i9A',t:'lofi hip hop radio',a:'Lofi Girl • live',c:'Chill'}
 ];
-let cat='All',queue=SONGS.slice(),idx=-1,player,ready=false,shuffle=false,repeat=false;
+let cat='All',queue=SONGS.slice(),idx=-1,player,ready=false,shuffle=false,repeat=false,pending=null;
 let mine=[];try{mine=JSON.parse(localStorage.getItem('mfw-mine')||'[]')}catch(e){}
 const $=id=>document.getElementById(id);
 function cats(){return ['All',...new Set(SONGS.map(s=>s.c))]}
@@ -85,14 +109,14 @@ function renderMine(){$('myList').innerHTML=mine.length?mine.map(id=>{const s=SO
 document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{mine=mine.filter(x=>x!==b.dataset.rm);saveMine();renderMine()})}
 function saveMine(){try{localStorage.setItem('mfw-mine',JSON.stringify(mine))}catch(e){}}
 function addMine(id){if(!mine.includes(id))mine.push(id);saveMine();renderMine()}
-function playSong(id,list){queue=(list&&list.length?list:SONGS).slice();idx=queue.findIndex(s=>s.id===id);if(idx<0){queue=SONGS.slice();idx=queue.findIndex(s=>s.id===id)}loadCurrent()}
+function playSong(id,list){queue=(list&&list.length?list:SONGS).slice();idx=queue.findIndex(s=>s.id===id);if(idx<0){queue=SONGS.slice();idx=queue.findIndex(s=>s.id===id)}loadCurrent();
+document.getElementById('playerPanel').scrollIntoView({behavior:'smooth',block:'start'})}
 function loadCurrent(){const s=queue[idx];if(!s)return;$('now').textContent='🎵 '+s.t;$('channel').textContent=s.a+' • Official YouTube video';
 if(ready&&player&&player.loadVideoById)player.loadVideoById(s.id);else pending=s.id}
-let pending=null;
 function step(d){if(!queue.length)return;idx=shuffle?Math.floor(Math.random()*queue.length):(idx+d+queue.length)%queue.length;loadCurrent()}
 $('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
-$('shuffle').onclick=()=>{shuffle=!shuffle;$('shuffle').textContent=shuffle?'🔀 Shuffle ON':'🔀 Shuffle'};
-$('repeat').onclick=()=>{repeat=!repeat;$('repeat').textContent=repeat?'🔁 Repeat ON':'🔁 Repeat'};
+$('shuffle').onclick=()=>{shuffle=!shuffle;$('shuffle').textContent=shuffle?'🔀 Shuffle ON':'🔀 Shuffle';$('shuffle').classList.toggle('on',shuffle)};
+$('repeat').onclick=()=>{repeat=!repeat;$('repeat').textContent=repeat?'🔁 Repeat ON':'🔁 Repeat';$('repeat').classList.toggle('on',repeat)};
 $('toggle').onclick=()=>{if(!ready)return;const st=player.getPlayerState();st===1?player.pauseVideo():player.playVideo()};
 $('q').oninput=render;
 $('ytSearch').onclick=()=>{const q=$('q').value.trim()||'official music video';
